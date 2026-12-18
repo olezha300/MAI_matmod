@@ -2,3 +2,4 @@ numpy>=1.26
 matplotlib>=3.8
 scipy>=1.11
 sympy>=1.12
+ipykernel>=6

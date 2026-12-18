@@ -13,7 +13,13 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r lab1/requirements.txt
 ```
 
-Расчёт проверен на Python 3.15.2. Для проверки решателей выполните `.venv/bin/python -m unittest discover -s lab1/src`.
+Расчёт проверен на Python 3.15.2. Для проверки решателей выполните `.venv/bin/python -m unittest discover -s lab1/src -v`.
+
+## Блокнот в VS Code
+
+1. Установите расширения Python и Jupyter. Для существующей `.venv` обновите зависимости командой `.venv/bin/python -m pip install -r lab1/requirements.txt`. В список входит ядро `ipykernel`.
+2. Откройте [lab1.ipynb](lab1.ipynb) и нажмите **Select Kernel** в правом верхнем углу. Выберите **Python Environments** и интерпретатор `matmod/.venv/bin/python`. Если список скрыт, сначала нажмите **Select Another Kernel**.
+3. Перезапустите ядро (**Restart Kernel**) и выполните все ячейки (**Run All**). Проверьте пять рисунков и число шагов по заданиям — 3, 27 и 20. Блокнот измеряет время заново, поэтому оно может отличаться от замеров отчёта.
 
 ## Файлы
 

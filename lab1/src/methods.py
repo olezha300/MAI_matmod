@@ -29,6 +29,10 @@ def newton(f, df, a, b, x, eps, trace=False, limit=100):
         raise ValueError("Начальная точка вне отрезка")
     log = []
     fx = finite(f(x))
+    if fx == 0:
+        if trace:
+            log.append((0, x, fx, None, None))
+        return Result(x, fx, 0, "точный ноль", log)
     for k in range(limit):
         slope = finite(df(x))
         if abs(slope) < 1e-14:
@@ -41,7 +45,10 @@ def newton(f, df, a, b, x, eps, trace=False, limit=100):
         step = abs(y - x)
         x, fx = y, finite(f(y))
         if trace:
-            log.append((k + 1, x, fx, finite(df(x)), step))
+            slope = None if fx == 0 else finite(df(x))
+            log.append((k + 1, x, fx, slope, step))
+        if fx == 0:
+            return Result(x, fx, k + 1, "точный ноль", log)
         if step < eps and abs(fx) < eps:
             return Result(x, fx, k + 1, "шаг и невязка", log)
     raise RuntimeError("Исчерпан лимит итераций Ньютона")
